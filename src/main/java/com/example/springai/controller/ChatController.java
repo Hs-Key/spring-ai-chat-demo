@@ -28,10 +28,14 @@ public class ChatController {
         return chatService.askForStructuredOutput(chatRequest.message());
     }
 
-//    @PostMapping("/stream")
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> stream(@RequestParam String message) {
         return chatService.stream(message);
     }
 
+    @GetMapping("/memory")
+    public ChatResponse chatWithMemory(@RequestParam("message") String message,
+                                       @RequestParam("conversationId") String conversationId) {
+        return chatService.chatWithMemory(message, conversationId);
+    }
 }
