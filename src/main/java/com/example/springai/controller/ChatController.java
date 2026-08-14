@@ -4,10 +4,9 @@ import com.example.springai.chat.ChatService;
 import com.example.springai.dto.ChatRequest;
 import com.example.springai.dto.ChatResponse;
 import com.example.springai.dto.StructuredAnswer;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
 
 @RestController
 @RequestMapping("/chat")
@@ -27,6 +26,12 @@ public class ChatController {
     @PostMapping("/structured")
     public StructuredAnswer chatForStructuredOutput(@RequestBody ChatRequest chatRequest) {
         return chatService.askForStructuredOutput(chatRequest.message());
+    }
+
+//    @PostMapping("/stream")
+    @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> stream(@RequestParam String message) {
+        return chatService.stream(message);
     }
 
 }

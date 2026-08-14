@@ -3,6 +3,7 @@ package com.example.springai.chat;
 import com.example.springai.dto.StructuredAnswer;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 @Service
 public class ChatService {
@@ -28,5 +29,13 @@ public class ChatService {
                         .user(message)
                         .call()
                         .entity(StructuredAnswer.class);
+    }
+
+    public Flux<String> stream(String message) {
+        return chatClient
+                .prompt()
+                .user(message)
+                .stream()
+                .content();
     }
 }

@@ -4,3 +4,6 @@ spring:
       api-key: ${DEEPSEEK_API_KEY}
       chat:
         model: deepseek-chat
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
