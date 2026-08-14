@@ -12,6 +12,7 @@ spring:
           model: bge-small
     model:
       chat: deepseek
+    
 logging:
   level:
     org.springframework.ai.chat.client.advisor: debug
