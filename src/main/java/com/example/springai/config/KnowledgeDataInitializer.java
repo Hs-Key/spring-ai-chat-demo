@@ -7,9 +7,16 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * 启动时把内置知识文本写入向量库。
+ *
+ * 实现 ApplicationRunner 接口，应用启动完成、Bean 就绪后，run() 会自动执行一次，
+ * 保证 RAG 接口有知识可用。SimpleVectorStore 存在内存中，每次重启都需要重新灌入。
+ */
 @Component
 public class KnowledgeDataInitializer implements ApplicationRunner {
 
+    /** 内置的知识语料：以字符串块的形式直接写在代码里，仅供演示。 */
     private static final List<String> KNOWLEDGE = List.of(
             """
             《平凡的世界》是路遥创作的长篇小说，全景式展现中国当代城乡社会生活。小说以孙少安、孙少平兄弟为中心，刻画了普通人在大时代历史进程中所走过的艰难曲折的道路，歌颂了劳动人民自强不息、艰苦奋斗的精神，被誉为"茅盾文学奖皇冠上的明珠"。
@@ -43,6 +50,7 @@ public class KnowledgeDataInitializer implements ApplicationRunner {
         this.knowledgeBaseService = knowledgeBaseService;
     }
 
+    /** 应用启动后，把每一条知识文本写入向量库。 */
     @Override
     public void run(ApplicationArguments args) {
         KNOWLEDGE.forEach(knowledgeBaseService::addKnowledge);
